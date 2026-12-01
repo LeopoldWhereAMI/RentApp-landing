@@ -76,7 +76,12 @@ The initial design and visual concept were generated with the assistance of AI. 
 
 ## Deployment
 
-The website is deployed and accessible online at [masterskaya1.online](https://masterskaya1.online/).
+- Deployed to Vercel
+- Connected to a custom domain
+- Configured production deployment
+- Website is publicly available and used by a real business
+
+**Live website:** https://masterskaya1.online/
 
 ## Project
 

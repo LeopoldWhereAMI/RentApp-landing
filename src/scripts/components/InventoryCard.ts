@@ -53,6 +53,28 @@ class InventoryCard {
     itemImage.src = item.image_url ? `${API_URL}${item.image_url}` : "";
     itemImage.alt = item.name;
 
+    itemImage.alt = item.name;
+
+    if (item.image_url) {
+      const src = `${API_URL}${item.image_url}`;
+      const wrapper = itemImage.closest<HTMLElement>(
+        ".rent-item-image-wrapper",
+      );
+
+      // Подписываемся до установки src
+      itemImage.addEventListener("load", () => {
+        const ratio = itemImage.naturalWidth / itemImage.naturalHeight;
+        if (!wrapper || ratio >= 1.2) return;
+
+        wrapper.style.setProperty("--bg", `url(${JSON.stringify(src)})`);
+        wrapper.classList.add("is-tall");
+      });
+
+      itemImage.src = src;
+    } else {
+      itemImage.src = "";
+    }
+
     return clone;
   }
 }

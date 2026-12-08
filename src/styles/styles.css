@@ -359,6 +359,7 @@
 /* Rent */
 .rent {
   background-color: var(--bg-card);
+  scroll-margin-top: var(--header-height);
 }
 
 .rent-list {

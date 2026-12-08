@@ -103,6 +103,7 @@ class Pagination {
 
     this.currentPage--;
     this.update();
+    this.scrollToList();
   }
 
   private nextPage() {
@@ -110,6 +111,19 @@ class Pagination {
 
     this.currentPage++;
     this.update();
+    this.scrollToList();
+  }
+
+  private scrollToList() {
+    const section = this.paginationContainer.closest<HTMLElement>(".rent");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    section?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
   }
 }
 
